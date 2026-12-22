@@ -3,13 +3,18 @@ import { SITE, withBase } from '../site.config';
 ---
 
 <section class="intro reading-col" aria-label="个人简介">
-  <div class="portrait-wrap">
-    <img src={withBase(SITE.avatar)} alt={SITE.avatarAlt} width="120" height="140" />
-  </div>
+  {SITE.avatar && (
+    <div class="portrait-wrap">
+      <img src={withBase(SITE.avatar)} alt={SITE.avatarAlt} width="120" height="140" />
+    </div>
+  )}
 
-  <p class="intro-name">{SITE.author}</p>
+  <p class="intro-name">
+    {SITE.author}
+    {SITE.affiliation && <span class="intro-affiliation">{SITE.affiliation}</span>}
+  </p>
   <p class="intro-jump-links">
-    <a href={withBase('/archive')}>全部文章</a> - <a href={withBase('/categories/systems')}>分类归档</a> - <a href={withBase('/about')}>关于与联系</a>
+    <a href={withBase('/archive')}>全部文章</a> - <a href={withBase('/categories/security')}>分类归档</a> - <a href={withBase('/about')}>关于与经历</a>
   </p>
 
   <p>{SITE.bioLead}</p>

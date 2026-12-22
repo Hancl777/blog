@@ -15,11 +15,17 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 
   <section class="posts-wide" aria-labelledby="recent-writing-heading">
     <h3 id="recent-writing-heading" class="section-heading">近期文章</h3>
-    <ul class="post-list">
-      {posts.map((post) => <PostListItem post={post} />)}
-    </ul>
-    <p class="view-all-row">
-      <a href={withBase('/archive')}>按年份与分类浏览全部文章</a>
-    </p>
+    {posts.length > 0 ? (
+      <>
+        <ul class="post-list">
+          {posts.map((post) => <PostListItem post={post} />)}
+        </ul>
+        <p class="view-all-row">
+          <a href={withBase('/archive')}>按年份与分类浏览全部文章</a>
+        </p>
+      </>
+    ) : (
+      <p class="empty-state">文章正在整理中，稍后发布。</p>
+    )}
   </section>
 </BaseLayout>

@@ -9,7 +9,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-const counts: Record<CategorySlug, number> = { systems: 0, thinking: 0, notes: 0 };
+const counts: Record<CategorySlug, number> = { security: 0, systems: 0, notes: 0 };
 for (const post of posts) {
   counts[post.data.category] += 1;
 }
@@ -27,7 +27,11 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
 <BaseLayout title="全部文章" description="按时间与主题归档的全部博客文章。">
   <section class="posts-wide">
     <h1 class="page-title">全部文章</h1>
-    <p class="page-subtitle">共收录 {posts.length} 篇长文与笔记，按发布年份倒序排列。</p>
+    <p class="page-subtitle">
+      {posts.length > 0
+        ? `共收录 ${posts.length} 篇长文与笔记，按发布年份倒序排列。`
+        : '暂无已发布文章，后续长文与科研笔记将按年份归档于此。'}
+    </p>
 
     <CategoryNav counts={counts} totalCount={posts.length} activeCategory="all" />
 

@@ -1,17 +1,17 @@
-export type CategorySlug = 'systems' | 'thinking' | 'notes';
+export type CategorySlug = 'security' | 'systems' | 'notes';
 
 export const CATEGORIES: Record<CategorySlug, { label: string; description: string }> = {
-  systems: {
-    label: '系统与工程',
-    description: '关于软件架构、安全边界、性能直觉与极简工程实践的长文记录。',
+  security: {
+    label: '协议与通信安全',
+    description: '围绕 5G/6G 核心网协议、卫星互联网安全、状态机异常分析、漏洞挖掘与风险评估的研究笔记。',
   },
-  thinking: {
-    label: '研究与思考',
-    description: '科研工作流、论文精读方法、问题拆解与长期主义思考。',
+  systems: {
+    label: '后端与系统工程',
+    description: 'Go Web 服务开发、大规模星座组网仿真、攻防测试平台架构与 Linux 网络工具链实践。',
   },
   notes: {
-    label: '读书与随笔',
-    description: '阅读札记、技术史片段以及日常观察。',
+    label: '科研与阅读札记',
+    description: '论文与标准文档精读、实验复盘及日常技术随笔。',
   },
 };
 
@@ -21,30 +21,35 @@ export const CATEGORY_LIST = (Object.keys(CATEGORIES) as CategorySlug[]).map((sl
 }));
 
 export const SITE = {
-  title: 'Hancl',
-  fullTitle: 'Hancl · 个人博客',
-  description: '记录系统工程、研究方法、技术史与长期阅读笔记的极简个人博客。',
-  author: 'Hancl',
-  avatar: '/avatar-bw.svg',
-  avatarAlt: 'Hancl 黑白肖像',
-  email: 'hello@example.com',
-  bioLead: '关注清晰思考、可靠系统与安静写作。这里是我整理长期笔记与深度文章的地方。',
+  title: '韩昌隆',
+  fullTitle: '韩昌隆 · 个人博客',
+  description: '韩昌隆的个人博客，关注卫星互联网与 5G/6G 移动通信网络协议安全、安全量化评估及后端系统开发。',
+  author: '韩昌隆',
+  affiliation: '西安电子科技大学 · 网络安全与密码学部 · 网络空间安全博士研究生',
+  avatar: '',
+  avatarAlt: '韩昌隆肖像',
+  email: 'clhan_1@stu.xidian.edu.cn',
+  bioLead:
+    '网络空间安全专业硕博连读（陕西·西安），聚焦卫星互联网与移动通信网络的协议安全分析，主要研究 5G/6G 核心网协议、安全机制与网络功能交互过程中的潜在风险，关注协议实现缺陷、越权访问、拒绝服务、状态机异常及攻击面分析。',
   writingFocus:
-    '写作方向集中在系统简单性、威胁建模、科研精读方法、工具链设计，以及计算机与工程史中的一手思想。',
+    '同时具备通信网络协议测试验证、安全量化评估建模及后端与原型系统架构开发经验。这里用于记录协议安全研究、系统工程实践与日常科研笔记。',
   lifeNotes: [
     {
-      text: '晨间长跑与徒步',
-      note: '不带耳机，留出四十分钟让大脑后台整理卡住的问题',
+      text: '协议安全与漏洞挖掘',
+      note: '围绕 5G 核心网 SBI 接口与 Diameter 协议处理逻辑开展挖掘，形成 4 项 CNVD 中危与 4 项 CNVD 低危漏洞成果',
     },
     {
-      text: '手抄摘录与重读旧书',
-      note: '比起追逐最新信息流，更偏爱经得起十年检验的经典文本',
+      text: '安全评估与系统研发',
+      note: '卫星系统 SRPN 风险评估模型、大规模星座动态安全组网仿真系统、卫星地面可视化攻防测试平台',
+    },
+    {
+      text: '工程与工具栈',
+      note: 'Go / Gin / Gorm, C, JavaScript, Shell, HCL · Linux, Docker, Wireshark, tcpdump, Ansible, LaTeX',
     },
   ],
   connectLinks: [
     { label: 'GitHub', href: 'https://github.com/Hancl777' },
-    { label: 'X', href: 'https://x.com/' },
-    { label: 'Email', href: 'mailto:hello@example.com' },
+    { label: 'Email', href: 'mailto:clhan_1@stu.xidian.edu.cn' },
     { label: 'RSS', href: '/rss.xml' },
   ],
 };

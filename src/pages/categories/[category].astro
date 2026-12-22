@@ -23,7 +23,7 @@ const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-const counts: Record<CategorySlug, number> = { systems: 0, thinking: 0, notes: 0 };
+const counts: Record<CategorySlug, number> = { security: 0, systems: 0, notes: 0 };
 for (const post of allPosts) {
   counts[post.data.category] += 1;
 }
@@ -38,8 +38,12 @@ const filtered = allPosts.filter((post) => post.data.category === slug);
 
     <CategoryNav counts={counts} totalCount={allPosts.length} activeCategory={slug} />
 
-    <ul class="post-list">
-      {filtered.map((post) => <PostListItem post={post} />)}
-    </ul>
+    {filtered.length > 0 ? (
+      <ul class="post-list">
+        {filtered.map((post) => <PostListItem post={post} />)}
+      </ul>
+    ) : (
+      <p class="empty-state">该分类下暂无已发布文章。</p>
+    )}
   </section>
 </BaseLayout>
