@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES, estimateReadingTimeZh, formatDateZh, withBase } from '../site.config';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const categoryInfo = CATEGORIES[post.data.category];
+const readingTime = post.data.readingTime ?? estimateReadingTimeZh(post.body ?? '');
+---
+
+<li class="post-item">
+  <h4 class="post-item-title">
+    <a href={withBase(`/posts/${post.id}`)}>{post.data.title}</a>
+  </h4>
+  <p class="post-item-meta">
+    <time datetime={post.data.date.toISOString()}>{formatDateZh(post.data.date)}</time>
+    <span class="meta-sep">·</span>
+    <a href={withBase(`/categories/${post.data.category}`)}>{categoryInfo.label}</a>
+    <span class="meta-sep">·</span>
+    <span>{readingTime}</span>
+  </p>
+  <p class="post-item-summary">
+    <span class="pre-label">摘要：</span>{post.data.summary}
+  </p>
+</li>

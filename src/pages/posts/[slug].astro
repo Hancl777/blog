@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { CATEGORIES, estimateReadingTimeZh, formatDateZh, withBase } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const categoryInfo = CATEGORIES[post.data.category];
+const readingTime = post.data.readingTime ?? estimateReadingTimeZh(post.body ?? '');
+---
+
+<BaseLayout title={post.data.title} description={post.data.summary}>
+  <article class="reading-col">
+    <header class="article-header">
+      <h1 class="article-title">{post.data.title}</h1>
+      <p class="article-meta">
+        <time datetime={post.data.date.toISOString()}>{formatDateZh(post.data.date)}</time>
+        <span class="meta-sep">·</span>
+        <a href={withBase(`/categories/${post.data.category}`)}>{categoryInfo.label}</a>
+        <span class="meta-sep">·</span>
+        <span>{readingTime}</span>
+      </p>
+    </header>
+
+    <TableOfContents headings={headings} />
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="back-row">
+      <a href={withBase('/archive')}>← 返回全部文章</a>
+    </div>
+  </article>
+</BaseLayout>

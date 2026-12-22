@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../site.config';
+---
+
+<BaseLayout title="关于" description="关于作者、写作原则与联系方式。">
+  <article class="reading-col prose">
+    <h1 class="page-title">关于</h1>
+
+    <p>
+      你好，我是{SITE.author}。这个博客采用极简的纯文本排版：没有弹窗、没有侧边栏、没有信息流推荐，只保留文字、目录和清晰的思考脉络。
+    </p>
+
+    <h2>这里写什么</h2>
+    <p>
+      大部分文章来自日常研究、工程实践与慢速阅读的副产品。我尽量只写那些三个月后自己还会反复翻看的主题：系统设计的边界取舍、如何读懂一篇硬核论文、以及把复杂想法压缩成清晰句子的过程。
+    </p>
+
+    <h2>写作原则</h2>
+    <ul>
+      <li>先自己想透，再落笔成文；宁可一年写十篇扎实的长文，也不凑热闹写碎片短评。</li>
+      <li>每篇文章开头保留一句直白的摘要，帮助读者在十秒内判断是否值得花十分钟细读。</li>
+      <li>欢迎用邮件指出文中事实错误或逻辑漏洞，修订后会直接更新在原文中。</li>
+    </ul>
+
+    <h2>联系方式</h2>
+    <p>
+      如果你对某篇文章有不同看法，或者想交流系统安全、科研工作流与阅读清单，欢迎直接发邮件到{' '}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>，也可以通过{' '}
+      <a href={withBase('/rss.xml')}>RSS</a> 订阅更新。
+    </p>
+  </article>
+</BaseLayout>

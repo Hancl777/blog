@@ -1,0 +1,140 @@
+---
+import { SITE, withBase } from '../site.config';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const rawPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const routePath = base && rawPath.startsWith(base) ? rawPath.slice(base.length) || '/' : rawPath;
+const isHome = routePath === '/';
+const isArchive = routePath === '/archive';
+const isCategory = routePath.startsWith('/categories');
+const isAbout = routePath === '/about';
+---
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="主导航">
+    <div class="mobile-bar">
+      <a class="mobile-brand" href={withBase('/')}>{SITE.title}</a>
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav-panels"
+      >
+        菜单 ≡
+      </button>
+    </div>
+
+    <div id="site-nav-panels" class="nav-panels">
+      <ul class="nav-group">
+        <li>
+          <a class="nav-link" href={withBase('/')} aria-current={isHome ? 'page' : undefined}>
+            {SITE.title}
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href={withBase('/archive')} aria-current={isArchive ? 'page' : undefined}>
+            全部文章
+          </a>
+        </li>
+        <li>
+          <a
+            class="nav-link"
+            href={withBase('/categories/systems')}
+            aria-current={isCategory ? 'page' : undefined}
+          >
+            分类归档
+          </a>
+        </li>
+      </ul>
+
+      <ul class="nav-group">
+        <li>
+          <a class="nav-link" href={withBase('/about')} aria-current={isAbout ? 'page' : undefined}>
+            关于
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href={withBase('/rss.xml')}>RSS</a>
+        </li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" type="button">
+            <span class="label-to-dark">
+              暗色<span class="sr-only">（切换到暗色阅读模式）</span>
+            </span>
+            <span class="label-to-light">
+              浅色<span class="sr-only">（切换到浅色阅读模式）</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('menu-toggle');
+  const navPanels = document.getElementById('site-nav-panels');
+
+  if (menuBtn && navPanels) {
+    menuBtn.addEventListener('click', () => {
+      const next = !navPanels.classList.contains('is-open');
+      navPanels.classList.toggle('is-open', next);
+      menuBtn.setAttribute('aria-expanded', String(next));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navPanels.classList.contains('is-open')) {
+        navPanels.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.focus();
+      }
+    });
+  }
+
+  const themeBtn = document.getElementById('theme-toggle');
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function getStoredScheme(): 'light' | 'dark' | null {
+    try {
+      const value = localStorage.getItem('color-scheme');
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyMetaScheme(value: 'light' | 'dark' | null) {
+    if (meta) {
+      meta.content = value ?? 'light dark';
+    }
+  }
+
+  if (themeBtn && meta) {
+    themeBtn.addEventListener('click', () => {
+      const systemScheme = darkQuery.matches ? 'dark' : 'light';
+      const currentRendered = getStoredScheme() ?? systemScheme;
+      const target = currentRendered === 'dark' ? 'light' : 'dark';
+
+      if (target === systemScheme) {
+        try {
+          localStorage.removeItem('color-scheme');
+        } catch {}
+        applyMetaScheme(null);
+      } else {
+        try {
+          localStorage.setItem('color-scheme', target);
+        } catch {}
+        applyMetaScheme(target);
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'color-scheme') {
+        const value = event.newValue;
+        applyMetaScheme(value === 'light' || value === 'dark' ? value : null);
+      }
+    });
+  }
+</script>

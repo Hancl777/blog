@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BioIntro from '../components/BioIntro.astro';
+import PostListItem from '../components/PostListItem.astro';
+import { withBase } from '../site.config';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout>
+  <BioIntro />
+
+  <section class="posts-wide" aria-labelledby="recent-writing-heading">
+    <h3 id="recent-writing-heading" class="section-heading">近期文章</h3>
+    <ul class="post-list">
+      {posts.map((post) => <PostListItem post={post} />)}
+    </ul>
+    <p class="view-all-row">
+      <a href={withBase('/archive')}>按年份与分类浏览全部文章</a>
+    </p>
+  </section>
+</BaseLayout>

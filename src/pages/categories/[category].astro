@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
+import PostListItem from '../../components/PostListItem.astro';
+import { CATEGORIES, CATEGORY_LIST, type CategorySlug } from '../../site.config';
+
+export async function getStaticPaths() {
+  return CATEGORY_LIST.map((cat) => ({
+    params: { category: cat.slug },
+    props: { slug: cat.slug },
+  }));
+}
+
+interface Props {
+  slug: CategorySlug;
+}
+
+const { slug } = Astro.props;
+const info = CATEGORIES[slug];
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const counts: Record<CategorySlug, number> = { systems: 0, thinking: 0, notes: 0 };
+for (const post of allPosts) {
+  counts[post.data.category] += 1;
+}
+
+const filtered = allPosts.filter((post) => post.data.category === slug);
+---
+
+<BaseLayout title={`分类：${info.label}`} description={info.description}>
+  <section class="posts-wide">
+    <h1 class="page-title">{info.label}</h1>
+    <p class="page-subtitle">{info.description}</p>
+
+    <CategoryNav counts={counts} totalCount={allPosts.length} activeCategory={slug} />
+
+    <ul class="post-list">
+      {filtered.map((post) => <PostListItem post={post} />)}
+    </ul>
+  </section>
+</BaseLayout>

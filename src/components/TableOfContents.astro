@@ -1,0 +1,33 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{items.length > 0 && (
+  <details class="toc-box" open>
+    <summary class="toc-summary">
+      目录
+      <span class="toc-toggle-text">
+        <span class="toc-hide-label">[收起]</span>
+        <span class="toc-show-label">[展开]</span>
+      </span>
+    </summary>
+    <ol class="toc-list">
+      {items.map((h) => (
+        <li class={h.depth === 3 ? 'toc-depth-3' : undefined}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ol>
+  </details>
+)}

@@ -1,0 +1,37 @@
+---
+import { SITE, withBase } from '../site.config';
+---
+
+<section class="intro reading-col" aria-label="个人简介">
+  <div class="portrait-wrap">
+    <img src={withBase(SITE.avatar)} alt={SITE.avatarAlt} width="120" height="140" />
+  </div>
+
+  <p class="intro-name">{SITE.author}</p>
+  <p class="intro-jump-links">
+    <a href={withBase('/archive')}>全部文章</a> - <a href={withBase('/categories/systems')}>分类归档</a> - <a href={withBase('/about')}>关于与联系</a>
+  </p>
+
+  <p>{SITE.bioLead}</p>
+  <p>{SITE.writingFocus}</p>
+
+  <ul class="intro-notes">
+    {SITE.lifeNotes.map((item) => (
+      <li>
+        <span class="note-dash" aria-hidden="true">-</span>
+        {item.text} <span class="note-paren">({item.note})</span>
+      </li>
+    ))}
+  </ul>
+
+  <p class="connect-line">
+    Connect:{' '}
+    {SITE.connectLinks.map((link, index) => (
+      <>{index > 0 ? ', ' : ''}<a
+          href={withBase(link.href)}
+          target={link.href.startsWith('http') ? '_blank' : undefined}
+          rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+        >{link.label}</a></>
+    ))}
+  </p>
+</section>

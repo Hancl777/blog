@@ -1,0 +1,34 @@
+---
+import { CATEGORY_LIST, withBase, type CategorySlug } from '../site.config';
+
+interface Props {
+  counts: Record<CategorySlug, number>;
+  totalCount: number;
+  activeCategory?: CategorySlug | 'all';
+}
+
+const { counts, totalCount, activeCategory = 'all' } = Astro.props;
+---
+
+<ul class="category-nav" aria-label="文章分类筛选">
+  <li>
+    <a
+      class="category-pill"
+      href={withBase('/archive')}
+      aria-current={activeCategory === 'all' ? 'page' : undefined}
+    >
+      全部 ({totalCount})
+    </a>
+  </li>
+  {CATEGORY_LIST.map((cat) => (
+    <li>
+      <a
+        class="category-pill"
+        href={withBase(`/categories/${cat.slug}`)}
+        aria-current={activeCategory === cat.slug ? 'page' : undefined}
+      >
+        {cat.label} ({counts[cat.slug] ?? 0})
+      </a>
+    </li>
+  ))}
+</ul>
