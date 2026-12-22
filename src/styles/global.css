@@ -457,8 +457,9 @@ summary:focus-visible {
 .portrait-wrap img {
   display: block;
   width: 120px;
-  height: 140px;
+  height: 150px;
   object-fit: cover;
+  object-position: center top;
   border-radius: 0;
   box-shadow: none;
 }

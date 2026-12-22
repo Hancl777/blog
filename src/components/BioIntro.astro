@@ -1,20 +1,30 @@
 ---
-import { SITE, withBase } from '../site.config';
+import { SITE, withBase } from "../site.config";
 ---
 
 <section class="intro reading-col" aria-label="个人简介">
   {SITE.avatar && (
     <div class="portrait-wrap">
-      <img src={withBase(SITE.avatar)} alt={SITE.avatarAlt} width="120" height="140" />
+      <img
+        src={withBase(SITE.avatar)}
+        alt={SITE.avatarAlt}
+        width="120"
+        height="150"
+      />
     </div>
   )}
 
   <p class="intro-name">
     {SITE.author}
-    {SITE.affiliation && <span class="intro-affiliation">{SITE.affiliation}</span>}
+    {SITE.affiliation && (
+      <span class="intro-affiliation">{SITE.affiliation}</span>
+    )}
   </p>
   <p class="intro-jump-links">
-    <a href="#publications">代表论文</a> - <a href={withBase('/archive')}>全部文章</a> - <a href={withBase('/categories/security')}>分类归档</a> - <a href={withBase('/about')}>关于与经历</a>
+    <a href="#publications">代表论文</a> -{" "}
+    <a href={withBase("/archive")}>全部文章</a> -{" "}
+    <a href={withBase("/categories/security")}>分类归档</a> -{" "}
+    <a href={withBase("/about")}>关于与经历</a>
   </p>
 
   <p>{SITE.bioLead}</p>
@@ -24,20 +34,27 @@ import { SITE, withBase } from '../site.config';
   <ul class="intro-notes">
     {SITE.lifeNotes.map((item) => (
       <li>
-        <span class="note-dash" aria-hidden="true">-</span>
+        <span class="note-dash" aria-hidden="true">
+          -
+        </span>
         {item.text} <span class="note-paren">({item.note})</span>
       </li>
     ))}
   </ul>
 
   <p class="connect-line">
-    Connect:{' '}
+    Connect:{" "}
     {SITE.connectLinks.map((link, index) => (
-      <>{index > 0 ? ', ' : ''}<a
+      <>
+        {index > 0 ? ", " : ""}
+        <a
           href={withBase(link.href)}
-          target={link.href.startsWith('http') ? '_blank' : undefined}
-          rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-        >{link.label}</a></>
+          target={link.href.startsWith("http") ? "_blank" : undefined}
+          rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+        >
+          {link.label}
+        </a>
+      </>
     ))}
   </p>
 </section>

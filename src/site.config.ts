@@ -68,10 +68,10 @@ export const PUBLICATIONS: Publication[] = [
 export const SITE = {
   title: 'Changlong Han',
   fullTitle: 'Changlong Han · 个人博客',
-  description: 'Changlong Han的个人博客，关注卫星互联网与 5G/6G 移动通信网络协议安全、安全量化评估及后端系统开发。',
+  description: 'Changlong Han的个人博客, 关注卫星互联网与 5G/6G 移动通信网络协议安全、安全量化评估及后端系统开发。',
   author: 'Changlong Han',
   affiliation: '西安电子科技大学 网络空间安全博士研究生',
-  avatar: '',
+  avatar: '/avatar.jpg',
   avatarAlt: 'Changlong Han肖像',
   email: 'clhan_1@stu.xidian.edu.cn',
   bioLead:

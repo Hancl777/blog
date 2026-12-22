@@ -1,14 +1,18 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { PUBLICATIONS, SITE, withBase } from '../site.config';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PUBLICATIONS, SITE, withBase } from "../site.config";
 ---
 
-<BaseLayout title="关于" description="韩昌隆的代表论文、教育背景、研究方向、项目经历与联系方式。">
+<BaseLayout
+  title="关于"
+  description="Changlong Han的代表论文、教育背景、研究方向、项目经历与联系方式。"
+>
   <article class="reading-col prose">
     <h1 class="page-title">关于</h1>
 
     <p>
-      你好，我是{SITE.author}，西安电子科技大学网络安全与密码学部网络空间安全专业博士研究生（硕博连读，陕西·西安）。研究方向聚焦卫星互联网与移动通信网络（5G/6G 核心网）协议安全分析，同时从事安全仿真平台与后端系统研发。
+      你好，我是{SITE.author}
+      ，西安电子科技大学博士研究生。关注卫星互联网与移动通信网络协议安全分析。
     </p>
 
     <h2>代表论文</h2>
@@ -20,16 +24,24 @@ import { PUBLICATIONS, SITE, withBase } from '../site.config';
           </a>
           <br />
           {pub.authors.map((author, index) => (
-            <>{index > 0 ? ', ' : ''}{author === pub.highlightAuthor ? (
-              <strong class="author-self">{author}</strong>
-            ) : (
-              author
-            )}</>
+            <>
+              {index > 0 ? ", " : ""}
+              {author === pub.highlightAuthor ? (
+                <strong class="author-self">{author}</strong>
+              ) : (
+                author
+              )}
+            </>
           ))}
           <br />
           <span class="pub-venue">{pub.venueShort}</span> ({pub.venueNote})
           {pub.links.map((link) => (
-            <><span class="meta-sep">·</span><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></>
+            <>
+              <span class="meta-sep">·</span>
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            </>
           ))}
         </li>
       ))}
@@ -38,39 +50,66 @@ import { PUBLICATIONS, SITE, withBase } from '../site.config';
     <h2>科研经历与研究方向</h2>
     <ul>
       <li>
-        <strong>5G/6G 核心网协议安全与漏洞挖掘</strong>：围绕 5G 核心网 SBI 接口及网元间交互所使用的 Diameter 协议处理逻辑开展安全分析与漏洞挖掘，关注协议实现缺陷、越权访问、拒绝服务、状态机异常与攻击面分析，相关成果形成 4 项 CNVD 中危漏洞、4 项 CNVD 低危漏洞。
+        <strong>5G/6G 核心网协议安全与漏洞挖掘</strong>：围绕 5G 核心网 SBI
+        接口及网元间交互所使用的 Diameter
+        协议处理逻辑开展安全分析与漏洞挖掘，关注协议实现缺陷、越权访问、拒绝服务、状态机异常与攻击面分析，相关成果形成
+        4 项CVE、 24 项 CNVD。
       </li>
       <li>
-        <strong>卫星系统安全量化评估</strong>：面向卫星系统多层次、多类型网络安全威胁，基于 MITRE ATT&amp;CK、CVSS、FMEA 等方法构建卫星系统 SRPN 风险评估模型。
+        <strong>卫星系统安全量化评估</strong>
+        ：面向卫星系统多层次、多类型网络安全威胁，基于 MITRE
+        ATT&amp;CK、CVSS、FMEA 等方法构建卫星系统风险评估模型。
       </li>
     </ul>
 
     <h2>项目与系统实践</h2>
     <ul>
       <li>
-        <strong>大规模星座动态安全组网仿真系统</strong>：参与系统架构设计，围绕高动态拓扑、动态安全评估、组网认证、安全无缝切换与数据安全传输开展研究；结合 STK/Cesium 实现星座拓扑、轨道信息及卫星认证关系的可视化分析，支撑大规模卫星节点组网与安全状态评估。
+        <strong>大规模星座动态安全组网仿真系统</strong>
+        ：参与系统架构设计，围绕高动态拓扑、动态安全评估、组网认证、安全无缝切换与数据安全传输开展研究；结合
+        STK/Cesium
+        实现星座拓扑、轨道信息及卫星认证关系的可视化分析，支撑大规模卫星节点组网与安全状态评估。
       </li>
       <li>
-        <strong>地面可视化攻防测试系统</strong>：参与卫星地面可视化攻防测试平台设计，采用数据通信层、驱动层、采集控制层、数据处理层与应用层五层架构，包含攻击控制、攻击实施、状态接收与处理、攻击可能性分析与数据库等核心模块，支持通过外部接口下发攻击指令并实时展示卫星态势。
+        <strong>卫星攻防测试系统</strong>
+        ：参与卫星攻防测试系统设计，采用数据通信层、驱动层、采集控制层、数据处理层与应用层五层架构，包含攻击控制、攻击实施、状态接收与处理、攻击可能性分析与数据库等核心模块，支持通过外部接口下发攻击指令并实时展示卫星态势。
       </li>
     </ul>
 
     <h2>教育背景</h2>
     <ul>
-      <li>2025.09 – 至今：西安电子科技大学 · 网络安全与密码学部 · 网络空间安全（博士研究生在读）</li>
-      <li>2024.09 – 2025.06：西安电子科技大学 · 网络与信息安全学院 · 网络空间安全（硕士阶段，硕博连读）</li>
-      <li>2020.09 – 2024.06：西安电子科技大学 · 网络与信息安全学院 · 信息安全（学士）</li>
+      <li>
+        2025.09 – 至今：西安电子科技大学 · 网络安全与密码学部 ·
+        网络空间安全（博士研究生在读）
+      </li>
+      <li>
+        2024.09 – 2025.06：西安电子科技大学 · 网络与信息安全学院 ·
+        网络空间安全（硕士阶段，硕博连读）
+      </li>
+      <li>
+        2020.09 – 2024.06：西安电子科技大学 · 网络与信息安全学院 ·
+        信息安全（学士）
+      </li>
     </ul>
 
     <h2>技术栈与联系方式</h2>
     <p>
-      <strong>编程与框架</strong>：Go（Gin、Gorm）、C、JavaScript、Shell、HCL。<br />
-      <strong>工具与环境</strong>：Linux、Docker、Git、Wireshark、tcpdump、SSH、Make、Tmux、Vi、Ansible、LaTeX、Markdown。
+      <strong>编程与框架</strong>：Go（Gin、Gorm）、C、JavaScript、Shell、HCL。
+      <br />
+      <strong>工具与环境</strong>
+      ：Linux、Docker、Git、Wireshark、tcpdump、SSH、Make、Tmux、Vi、Ansible、LaTeX、Markdown。
     </p>
     <p>
-      欢迎通过学术邮箱 <a href={`mailto:${SITE.email}`}>{SITE.email}</a> 或{' '}
-      <a href="https://github.com/Hancl777" target="_blank" rel="noopener noreferrer">GitHub</a>{' '}
-      交流协议安全与系统工程问题，也可以通过 <a href={withBase('/rss.xml')}>RSS</a> 订阅后续文章更新。
+      欢迎通过学术邮箱 <a href={`mailto:${SITE.email}`}>{SITE.email}</a> 或{" "}
+      <a
+        href="https://github.com/Hancl777"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>{" "}
+      交流协议安全与系统工程问题，也可以通过{" "}
+      <a href={withBase("/rss.xml")}>RSS</a> 订阅后续文章更新。
     </p>
   </article>
 </BaseLayout>
