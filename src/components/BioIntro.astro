@@ -19,6 +19,7 @@ import { SITE, withBase } from '../site.config';
 
   <p>{SITE.bioLead}</p>
   <p>{SITE.writingFocus}</p>
+  {SITE.blogsummary && <p>{SITE.blogsummary}</p>}
 
   <ul class="intro-notes">
     {SITE.lifeNotes.map((item) => (

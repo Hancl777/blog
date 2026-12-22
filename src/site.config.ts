@@ -43,10 +43,7 @@ export const PUBLICATIONS: Publication[] = [
       'Qiao Zhang',
       'Yi Chen',
       'Jin Cao',
-      'Di Tang',
-      'Yulong Fu',
-      'Ben Niu',
-      'Hui Li',
+      'et al.'
     ],
     highlightAuthor: 'Changlong Han',
     venueShort: 'IEEE S&P 2027',
@@ -69,30 +66,28 @@ export const PUBLICATIONS: Publication[] = [
 ];
 
 export const SITE = {
-  title: '韩昌隆',
-  fullTitle: '韩昌隆 · 个人博客',
-  description: '韩昌隆的个人博客，关注卫星互联网与 5G/6G 移动通信网络协议安全、安全量化评估及后端系统开发。',
-  author: '韩昌隆',
-  affiliation: '西安电子科技大学 · 网络安全与密码学部 · 网络空间安全博士研究生',
+  title: 'Changlong Han',
+  fullTitle: 'Changlong Han · 个人博客',
+  description: 'Changlong Han的个人博客，关注卫星互联网与 5G/6G 移动通信网络协议安全、安全量化评估及后端系统开发。',
+  author: 'Changlong Han',
+  affiliation: '西安电子科技大学 网络空间安全博士研究生',
   avatar: '',
-  avatarAlt: '韩昌隆肖像',
+  avatarAlt: 'Changlong Han肖像',
   email: 'clhan_1@stu.xidian.edu.cn',
   bioLead:
-    '网络空间安全专业硕博连读（陕西·西安），聚焦卫星互联网与移动通信网络的协议安全分析，主要研究 5G/6G 核心网协议、安全机制与网络功能交互过程中的潜在风险，关注协议实现缺陷、越权访问、拒绝服务、状态机异常及攻击面分析。',
+    '网络空间安全专业硕博连读，研究 5G/6G 核心网协议、安全机制与网络功能交互过程中的潜在风险，关注协议实现缺陷、越权访问、拒绝服务、状态机异常及攻击面分析。',
   writingFocus:
-    '同时具备通信网络协议测试验证、安全量化评估建模及后端与原型系统架构开发经验。这里用于记录协议安全研究、系统工程实践与日常科研笔记。',
+    '具备通信网络协议测试验证、安全量化评估建模及后端与原型系统架构开发经验。',
+  blogsummary:
+    '这里用于记录协议安全研究、系统工程实践与日常科研笔记。',
   lifeNotes: [
     {
       text: '协议安全与漏洞挖掘',
-      note: '围绕核心网 SBI 接口与 Diameter 协议开展字段级可利用性分析与漏洞挖掘，研究成果录用于 IEEE S&P 2027，并获 4 项 CNVD 中危与 4 项 CNVD 低危漏洞收录',
-    },
-    {
-      text: '安全评估与系统研发',
-      note: '卫星系统 SRPN 风险评估模型、大规模星座动态安全组网仿真系统、卫星地面可视化攻防测试平台',
+      note: '围绕 4G /5G 核心网协议做安全分析与漏洞挖掘',
     },
     {
       text: '工程与工具栈',
-      note: 'Go / Gin / Gorm, C, JavaScript, Shell, HCL · Linux, Docker, Wireshark, tcpdump, Ansible, LaTeX',
+      note: 'Go / Gin / Gorm, C, k8s, Docker, JavaScript, Shell, HCL · Linux, Docker, Wireshark, tcpdump, Ansible, LaTeX',
     },
   ],
   connectLinks: [
