@@ -1,5 +1,17 @@
 export type CategorySlug = 'security' | 'systems' | 'notes';
 
+export interface Publication {
+  title: string;
+  url: string;
+  authors: string[];
+  highlightAuthor: string;
+  venueShort: string;
+  venueNote: string;
+  links: { label: string; href: string }[];
+  summary: string;
+  bibtex: string;
+}
+
 export const CATEGORIES: Record<CategorySlug, { label: string; description: string }> = {
   security: {
     label: '协议与通信安全',
@@ -20,6 +32,42 @@ export const CATEGORY_LIST = (Object.keys(CATEGORIES) as CategorySlug[]).map((sl
   ...CATEGORIES[slug],
 }));
 
+export const PUBLICATIONS: Publication[] = [
+  {
+    title: 'When Core-Network Elements Become Reachable: Field-Level Exploitability Analysis in Diameter',
+    url: 'https://arxiv.org/html/2610.22943',
+    authors: [
+      'Wei Yi',
+      'Changlong Han',
+      'Xue Zhang',
+      'Qiao Zhang',
+      'Yi Chen',
+      'Jin Cao',
+      'Di Tang',
+      'Yulong Fu',
+      'Ben Niu',
+      'Hui Li',
+    ],
+    highlightAuthor: 'Changlong Han',
+    venueShort: 'IEEE S&P 2027',
+    venueNote: 'Cycle 1',
+    links: [
+      { label: 'HTML', href: 'https://arxiv.org/html/2610.22943' },
+      { label: 'PDF', href: 'https://arxiv.org/pdf/2610.22943' },
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2610.22943' },
+    ],
+    summary:
+      '针对蜂窝核心网网元公网暴露引发的 Diameter 信令接口攻击面，提出融合安全专家可利用性分析规范与完整协议证据收集的大模型分析系统 LENS，在开源 EPC/IMS 实现与商业部署中发现 95 个未知漏洞，并在 16 种扩展协议上另发现 118 个未知漏洞。',
+    bibtex: `@inproceedings{yi2027when,
+  title     = {When Core-Network Elements Become Reachable: Field-Level Exploitability Analysis in Diameter},
+  author    = {Yi, Wei and Han, Changlong and Zhang, Xue and Zhang, Qiao and Chen, Yi and Cao, Jin and Tang, Di and Fu, Yulong and Niu, Ben and Li, Hui},
+  booktitle = {2027 IEEE Symposium on Security and Privacy (SP)},
+  year      = {2027},
+  note      = {arXiv:2610.22943}
+}`,
+  },
+];
+
 export const SITE = {
   title: '韩昌隆',
   fullTitle: '韩昌隆 · 个人博客',
@@ -36,7 +84,7 @@ export const SITE = {
   lifeNotes: [
     {
       text: '协议安全与漏洞挖掘',
-      note: '围绕 5G 核心网 SBI 接口与 Diameter 协议处理逻辑开展挖掘，形成 4 项 CNVD 中危与 4 项 CNVD 低危漏洞成果',
+      note: '围绕核心网 SBI 接口与 Diameter 协议开展字段级可利用性分析与漏洞挖掘，研究成果录用于 IEEE S&P 2027，并获 4 项 CNVD 中危与 4 项 CNVD 低危漏洞收录',
     },
     {
       text: '安全评估与系统研发',

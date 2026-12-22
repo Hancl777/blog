@@ -1,8 +1,9 @@
 name: Deploy Astro Blog to GitHub Pages
 
+# Switched to manual trigger only so pushes to main do not trigger
+# Actions failure emails while GitHub Actions billing is locked.
+# Use `pnpm run deploy` locally to build and push straight to gh-pages.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

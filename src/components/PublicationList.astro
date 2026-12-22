@@ -1,0 +1,42 @@
+---
+import { PUBLICATIONS } from '../site.config';
+---
+
+{PUBLICATIONS.length > 0 && (
+  <section id="publications" class="posts-wide" aria-labelledby="publications-heading">
+    <h3 id="publications-heading" class="section-heading">代表论文</h3>
+    <ul class="pub-list">
+      {PUBLICATIONS.map((pub) => (
+        <li class="pub-item">
+          <h4 class="pub-title">
+            <a href={pub.url} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+          </h4>
+          <p class="pub-authors">
+            {pub.authors.map((author, index) => (
+              <>{index > 0 ? ', ' : ''}{author === pub.highlightAuthor ? (
+                <strong class="author-self">{author}</strong>
+              ) : (
+                author
+              )}</>
+            ))}
+          </p>
+          <div class="pub-meta">
+            <span class="pub-venue">{pub.venueShort}</span>
+            {pub.venueNote && <span class="pub-venue-note"> ({pub.venueNote})</span>}
+            {pub.links.map((link) => (
+              <><span class="meta-sep">·</span><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></>
+            ))}
+            <span class="meta-sep">·</span>
+            <details class="bibtex-details">
+              <summary class="bibtex-summary">BibTeX</summary>
+              <pre class="bibtex-pre"><code>{pub.bibtex}</code></pre>
+            </details>
+          </div>
+          <p class="post-item-summary">
+            <span class="pre-label">摘要：</span>{pub.summary}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

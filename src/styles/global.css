@@ -840,6 +840,98 @@ summary:focus-visible {
   margin: 12px 0 24px;
 }
 
+/* Lex-style Publications list (.pub-list) */
+.pub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pub-item {
+  padding-bottom: 22px;
+}
+
+.pub-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.pub-title a {
+  color: var(--text-primary);
+}
+
+.pub-title a:hover {
+  color: var(--link);
+}
+
+.pub-authors {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.author-self {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pub-meta {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.pub-venue {
+  color: var(--accent-heading);
+  font-weight: 600;
+}
+
+.pub-venue-note {
+  color: var(--text-muted);
+}
+
+.bibtex-details {
+  display: inline;
+}
+
+.bibtex-details[open] {
+  display: block;
+  margin-top: 8px;
+}
+
+.bibtex-summary {
+  display: inline;
+  cursor: pointer;
+  color: var(--link);
+  list-style: none;
+}
+
+.bibtex-summary::-webkit-details-marker {
+  display: none;
+}
+
+.bibtex-summary:hover {
+  color: var(--link-hover);
+}
+
+.bibtex-pre {
+  margin: 8px 0 10px;
+  padding: 12px 14px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-code);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
 @media (forced-colors: active) {
   .nav-link[aria-current="page"],
   .category-pill[aria-current="page"] {

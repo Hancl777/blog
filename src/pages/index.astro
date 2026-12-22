@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BioIntro from '../components/BioIntro.astro';
+import PublicationList from '../components/PublicationList.astro';
 import PostListItem from '../components/PostListItem.astro';
 import { withBase } from '../site.config';
 
@@ -12,6 +13,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 
 <BaseLayout>
   <BioIntro />
+  <PublicationList />
 
   <section class="posts-wide" aria-labelledby="recent-writing-heading">
     <h3 id="recent-writing-heading" class="section-heading">近期文章</h3>
