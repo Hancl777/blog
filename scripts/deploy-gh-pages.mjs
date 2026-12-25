@@ -11,6 +11,12 @@ function run(cmd, args, cwd) {
   execFileSync(cmd, args, { cwd, stdio: 'inherit' });
 }
 
+for (const cacheDir of [join(rootDir, 'node_modules', '.astro'), join(rootDir, '.astro')]) {
+  if (existsSync(cacheDir)) {
+    rmSync(cacheDir, { recursive: true, force: true });
+  }
+}
+
 execSync('pnpm run build', { cwd: rootDir, stdio: 'inherit' });
 
 const nojekyllPath = join(distDir, '.nojekyll');
