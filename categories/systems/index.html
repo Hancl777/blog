@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {}
+    </script><title>分类：后端与系统工程 – Changlong Han</title><meta name="description" content="Go Web 服务开发、大规模星座组网仿真、攻防测试平台架构与 Linux 网络工具链实践。"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Changlong Han · 个人博客" href="/blog/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@400;600&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/blog/_astro/about.2fUd_YZm.css"></head> <body> <div class="site-shell"> <header class="site-header"> <nav class="site-nav" aria-label="主导航"> <div class="mobile-bar"> <a class="mobile-brand" href="/blog/">Changlong Han</a> <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav-panels">
+菜单 ≡
+</button> </div> <div id="site-nav-panels" class="nav-panels"> <ul class="nav-group"> <li> <a class="nav-link" href="/blog/"> Changlong Han </a> </li> <li> <a class="nav-link" href="/blog/archive">
+全部文章
+</a> </li> <li> <a class="nav-link" href="/blog/categories/security" aria-current="page">
+分类归档
+</a> </li> </ul> <ul class="nav-group"> <li> <a class="nav-link" href="/blog/about">
+关于
+</a> </li> <li> <a class="nav-link" href="/blog/rss.xml">RSS</a> </li> <li> <button id="theme-toggle" class="theme-toggle" type="button"> <span class="label-to-dark">
+暗色<span class="sr-only">（切换到暗色阅读模式）</span> </span> <span class="label-to-light">
+浅色<span class="sr-only">（切换到浅色阅读模式）</span> </span> </button> </li> </ul> </div> </nav> </header> <script type="module">const t=document.getElementById("menu-toggle"),n=document.getElementById("site-nav-panels");t&&n&&(t.addEventListener("click",()=>{const e=!n.classList.contains("is-open");n.classList.toggle("is-open",e),t.setAttribute("aria-expanded",String(e))}),document.addEventListener("keydown",e=>{e.key==="Escape"&&n.classList.contains("is-open")&&(n.classList.remove("is-open"),t.setAttribute("aria-expanded","false"),t.focus())}));const r=document.getElementById("theme-toggle"),a=document.querySelector('meta[name="color-scheme"]'),l=window.matchMedia("(prefers-color-scheme: dark)");function i(){try{const e=localStorage.getItem("color-scheme");return e==="light"||e==="dark"?e:null}catch{return null}}function s(e){a&&(a.content=e??"light dark")}r&&a&&(r.addEventListener("click",()=>{const e=l.matches?"dark":"light",o=(i()??e)==="dark"?"light":"dark";if(o===e){try{localStorage.removeItem("color-scheme")}catch{}s(null)}else{try{localStorage.setItem("color-scheme",o)}catch{}s(o)}}),window.addEventListener("storage",e=>{if(e.key==="color-scheme"){const c=e.newValue;s(c==="light"||c==="dark"?c:null)}}));</script> <main id="main">  <section class="posts-wide"> <h1 class="page-title">后端与系统工程</h1> <p class="page-subtitle">Go Web 服务开发、大规模星座组网仿真、攻防测试平台架构与 Linux 网络工具链实践。</p> <ul class="category-nav" aria-label="文章分类筛选"> <li> <a class="category-pill" href="/blog/archive">
+全部 (0)
+</a> </li> <li> <a class="category-pill" href="/blog/categories/security"> 协议与通信安全 (0)
+</a> </li><li> <a class="category-pill" href="/blog/categories/systems" aria-current="page"> 后端与系统工程 (0)
+</a> </li><li> <a class="category-pill" href="/blog/categories/notes"> 科研与阅读札记 (0)
+</a> </li> </ul> <p class="empty-state">该分类下暂无已发布文章。</p> </section>  </main> </div> </body></html>

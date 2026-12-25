@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {}
+    </script><title>关于 – Changlong Han</title><meta name="description" content="Changlong Han的代表论文、教育背景、研究方向、项目经历与联系方式。"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Changlong Han · 个人博客" href="/blog/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@400;600&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/blog/_astro/about.2fUd_YZm.css"></head> <body> <div class="site-shell"> <header class="site-header"> <nav class="site-nav" aria-label="主导航"> <div class="mobile-bar"> <a class="mobile-brand" href="/blog/">Changlong Han</a> <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav-panels">
+菜单 ≡
+</button> </div> <div id="site-nav-panels" class="nav-panels"> <ul class="nav-group"> <li> <a class="nav-link" href="/blog/"> Changlong Han </a> </li> <li> <a class="nav-link" href="/blog/archive">
+全部文章
+</a> </li> <li> <a class="nav-link" href="/blog/categories/security">
+分类归档
+</a> </li> </ul> <ul class="nav-group"> <li> <a class="nav-link" href="/blog/about" aria-current="page">
+关于
+</a> </li> <li> <a class="nav-link" href="/blog/rss.xml">RSS</a> </li> <li> <button id="theme-toggle" class="theme-toggle" type="button"> <span class="label-to-dark">
+暗色<span class="sr-only">（切换到暗色阅读模式）</span> </span> <span class="label-to-light">
+浅色<span class="sr-only">（切换到浅色阅读模式）</span> </span> </button> </li> </ul> </div> </nav> </header> <script type="module">const t=document.getElementById("menu-toggle"),n=document.getElementById("site-nav-panels");t&&n&&(t.addEventListener("click",()=>{const e=!n.classList.contains("is-open");n.classList.toggle("is-open",e),t.setAttribute("aria-expanded",String(e))}),document.addEventListener("keydown",e=>{e.key==="Escape"&&n.classList.contains("is-open")&&(n.classList.remove("is-open"),t.setAttribute("aria-expanded","false"),t.focus())}));const r=document.getElementById("theme-toggle"),a=document.querySelector('meta[name="color-scheme"]'),l=window.matchMedia("(prefers-color-scheme: dark)");function i(){try{const e=localStorage.getItem("color-scheme");return e==="light"||e==="dark"?e:null}catch{return null}}function s(e){a&&(a.content=e??"light dark")}r&&a&&(r.addEventListener("click",()=>{const e=l.matches?"dark":"light",o=(i()??e)==="dark"?"light":"dark";if(o===e){try{localStorage.removeItem("color-scheme")}catch{}s(null)}else{try{localStorage.setItem("color-scheme",o)}catch{}s(o)}}),window.addEventListener("storage",e=>{if(e.key==="color-scheme"){const c=e.newValue;s(c==="light"||c==="dark"?c:null)}}));</script> <main id="main">  <article class="reading-col prose"> <h1 class="page-title">关于</h1> <p>
+你好，我是Changlong Han
+，西安电子科技大学博士研究生。关注卫星互联网与移动通信网络协议安全分析。
+</p> <h2>代表论文</h2> <ul> <li> <a href="https://arxiv.org/html/2610.22943" target="_blank" rel="noopener noreferrer"> <strong>When Core-Network Elements Become Reachable: Field-Level Exploitability Analysis in Diameter</strong> </a> <br> Wei Yi, <strong class="author-self">Changlong Han</strong>, Xue Zhang, Qiao Zhang, Yi Chen, Jin Cao, et al. <br> <span class="pub-venue">IEEE S&amp;P 2027</span> (Cycle 1)
+ <span class="meta-sep">·</span> <a href="https://arxiv.org/html/2610.22943" target="_blank" rel="noopener noreferrer"> HTML </a>  <span class="meta-sep">·</span> <a href="https://arxiv.org/pdf/2610.22943" target="_blank" rel="noopener noreferrer"> PDF </a>  <span class="meta-sep">·</span> <a href="https://arxiv.org/abs/2610.22943" target="_blank" rel="noopener noreferrer"> arXiv </a>  </li> </ul> <h2>科研经历与研究方向</h2> <ul> <li> <strong>5G/6G 核心网协议安全与漏洞挖掘</strong>：围绕 5G 核心网 SBI
+        接口及网元间交互所使用的 Diameter
+        协议处理逻辑开展安全分析与漏洞挖掘，关注协议实现缺陷、越权访问、拒绝服务、状态机异常与攻击面分析，相关成果形成
+        4 项CVE、 24 项 CNVD。
+</li> <li> <strong>卫星系统安全量化评估</strong>
+：面向卫星系统多层次、多类型网络安全威胁，基于 MITRE
+        ATT&amp;CK、CVSS、FMEA 等方法构建卫星系统风险评估模型。
+</li> </ul> <h2>项目与系统实践</h2> <ul> <li> <strong>大规模星座动态安全组网仿真系统</strong>
+：参与系统架构设计，围绕高动态拓扑、动态安全评估、组网认证、安全无缝切换与数据安全传输开展研究；结合
+        STK/Cesium
+        实现星座拓扑、轨道信息及卫星认证关系的可视化分析，支撑大规模卫星节点组网与安全状态评估。
+</li> <li> <strong>卫星攻防测试系统</strong>
+：参与卫星攻防测试系统设计，采用数据通信层、驱动层、采集控制层、数据处理层与应用层五层架构，包含攻击控制、攻击实施、状态接收与处理、攻击可能性分析与数据库等核心模块，支持通过外部接口下发攻击指令并实时展示卫星态势。
+</li> </ul> <h2>教育背景</h2> <ul> <li>
+2025.09 – 至今：西安电子科技大学 · 网络安全与密码学部 ·
+        网络空间安全（博士研究生在读）
+</li> <li>
+2024.09 – 2025.06：西安电子科技大学 · 网络与信息安全学院 ·
+        网络空间安全（硕士阶段，硕博连读）
+</li> <li>
+2020.09 – 2024.06：西安电子科技大学 · 网络与信息安全学院 ·
+        信息安全（学士）
+</li> </ul> <h2>技术栈与联系方式</h2> <p> <strong>编程与框架</strong>：Go（Gin、Gorm）、C、JavaScript、Shell、HCL。
+<br> <strong>工具与环境</strong>
+：Linux、Docker、Git、Wireshark、tcpdump、SSH、Make、Tmux、Vi、Ansible、LaTeX、Markdown。
+</p> <p>
+欢迎通过学术邮箱 <a href="mailto:clhan_1@stu.xidian.edu.cn">clhan_1@stu.xidian.edu.cn</a> 或  <a href="https://github.com/Hancl777" target="_blank" rel="noopener noreferrer">
+GitHub
+</a> 
+交流协议安全与系统工程问题，也可以通过  <a href="/blog/rss.xml">RSS</a> 订阅后续文章更新。
+</p> </article>  </main> </div> </body></html>
